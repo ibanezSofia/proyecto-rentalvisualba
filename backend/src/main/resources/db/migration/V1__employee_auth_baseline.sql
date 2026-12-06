@@ -1,0 +1,19 @@
+CREATE TABLE IF NOT EXISTS employees (
+    id UUID PRIMARY KEY,
+    email VARCHAR(320) NOT NULL UNIQUE,
+    display_name VARCHAR(200) NOT NULL,
+    role VARCHAR(30) NOT NULL CHECK (role IN ('ADMINISTRADOR', 'RECEPCIONISTA', 'TECNICO')),
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS audit_events (
+    id UUID PRIMARY KEY,
+    actor_id UUID NOT NULL REFERENCES employees(id),
+    action VARCHAR(100) NOT NULL,
+    resource_type VARCHAR(100) NOT NULL,
+    resource_id UUID NOT NULL,
+    occurred_at TIMESTAMP WITH TIME ZONE NOT NULL
+);

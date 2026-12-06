@@ -1,0 +1,32 @@
+# Dependencias
+node_modules/
+
+# Build del backend (Maven)
+backend/target/
+build/
+dist/
+*.class
+*.jar
+
+# Build del frontend (Next.js)
+frontend/.next/
+frontend/out/
+*.tsbuildinfo
+
+# Variables de entorno reales (el .env.example sí se sube)
+.env
+.env.*
+!.env.example
+
+# Config personal de IDEs
+.idea/
+.vscode/*
+!.vscode/settings.json
+*.iml
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -1,0 +1,11 @@
+CREATE TABLE clients (
+    id UUID PRIMARY KEY,
+    display_name VARCHAR(200) NOT NULL,
+    email VARCHAR(320) NOT NULL UNIQUE,
+    phone VARCHAR(50) NOT NULL,
+    document_number VARCHAR(100) NOT NULL UNIQUE,
+    risk VARCHAR(20) NOT NULL DEFAULT 'VERDE' CHECK (risk IN ('VERDE', 'AMARILLO', 'ROJO')),
+    notes VARCHAR(2000),
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL
+);

@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/rental_visual_ba}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  data:
+    web:
+      pageable:
+        default-page-size: 10
+        max-page-size: 100
+server:
+  servlet:
+    session:
+      cookie:
+        http-only: ${SESSION_COOKIE_HTTP_ONLY:true}
+        secure: ${SESSION_COOKIE_SECURE:false}
+        same-site: ${SESSION_COOKIE_SAME_SITE:lax}
+
+app:
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:3000}
+  customer-auth:
+    session-lifetime: ${CUSTOMER_SESSION_LIFETIME:PT720H}
+    cookie-secure: ${CUSTOMER_SESSION_COOKIE_SECURE:false}
