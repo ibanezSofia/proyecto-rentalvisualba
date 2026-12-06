@@ -30,6 +30,7 @@ export type CellProps = {
   zones: LocationZone[]
   onPatch: (item: InventoryItem, patch: ItemPatch) => void
   requestZone?: RequestZone
+  canEdit?: boolean
 }
 
 const locationOptions = (Object.keys(locationStatusConfig) as LocationStatus[]).map((value) => ({
@@ -64,11 +65,11 @@ export function ItemIdentity({ item }: { item: InventoryItem }) {
   )
 }
 
-export function ZoneCell({ item, zones, onPatch, requestZone }: CellProps) {
+export function ZoneCell({ item, zones, onPatch, requestZone, canEdit = false }: CellProps) {
   if (item.itemType === "KIT" || !item.locationZoneId) {
     return <span className="text-xs text-muted-foreground">Según componentes</span>
   }
-  if (!item.editable) {
+  if (!canEdit || !item.editable) {
     return (
       <span className="inline-flex items-center gap-1 text-muted-foreground">
         <MapPin className="size-3.5" />
@@ -102,7 +103,7 @@ export function ZoneCell({ item, zones, onPatch, requestZone }: CellProps) {
   )
 }
 
-export function PriceCell({ item, onPatch, showHint }: CellProps & { showHint?: boolean }) {
+export function PriceCell({ item, onPatch, showHint, canEdit = false }: CellProps & { showHint?: boolean }) {
   if (item.itemType === "KIT") {
     return <span className="text-sm font-medium">{formatPrice(item.dailyPrice)} por día</span>
   }
@@ -110,16 +111,20 @@ export function PriceCell({ item, onPatch, showHint }: CellProps & { showHint?: 
     <PriceInput
       name={item.name}
       value={item.dailyPrice}
-      disabled={!item.editable}
+      disabled={!canEdit || !item.editable}
       showHint={showHint}
       onCommit={(dailyPrice) => onPatch(item, { dailyPrice })}
     />
   )
 }
 
-export function LocationStatusCell({ item, onPatch }: CellProps) {
+export function LocationStatusCell({ item, onPatch, canEdit = false }: CellProps) {
   if (item.itemType === "KIT" || !item.locationStatus) {
     return <DerivedBadge label="Derivada" tone="gris" />
+  }
+  if (!canEdit) {
+    const status = locationStatusConfig[item.locationStatus]
+    return <DerivedBadge label={status.label} tone={status.tone} />
   }
   if (item.locationStatus === "RENTED") {
     return <DerivedBadge label={locationStatusConfig.RENTED.label} tone="arena" />
@@ -134,9 +139,13 @@ export function LocationStatusCell({ item, onPatch }: CellProps) {
   )
 }
 
-export function TechnicalStatusCell({ item, onPatch }: CellProps) {
+export function TechnicalStatusCell({ item, onPatch, canEdit = false }: CellProps) {
   if (item.itemType === "KIT" || !item.technicalStatus) {
     return <DerivedBadge label="Derivado" tone="gris" />
+  }
+  if (!canEdit) {
+    const status = technicalStatusConfig[item.technicalStatus]
+    return <DerivedBadge label={status.label} tone={status.tone} />
   }
   return (
     <StatusSelect

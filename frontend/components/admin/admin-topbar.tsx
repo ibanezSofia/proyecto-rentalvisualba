@@ -38,7 +38,7 @@ export function AdminTopbar() {
       : []),
   ].filter((n) => {
     if (session.role === "TECNICO") {
-      return n.href === "/admin" || n.href === "/admin/devoluciones"
+      return n.href === "/admin/devoluciones"
     }
     if (n.href === "/admin/resumen") return isAdmin
     if (n.href === "/admin/devoluciones") return false

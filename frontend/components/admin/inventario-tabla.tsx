@@ -1,10 +1,10 @@
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useState } from "react"
 import { Boxes, Plus } from "lucide-react"
 import { useInventory } from "@/hooks/use-inventory"
 import { inventoryApi } from "@/lib/inventory-api"
-import { getSession } from "@/lib/auth"
+import { useAuthSession } from "@/components/admin/auth-guard"
 import { applyStatusRules } from "@/lib/inventory-status"
 import type { InventoryItem, LocationZone } from "@/lib/inventory-types"
 import { AddDeviceForm, type RequestZone } from "@/components/admin/inventory/add-device-form"
@@ -23,16 +23,13 @@ const buttonClass =
   "inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium"
 
 export function InventarioTabla() {
+  const session = useAuthSession()
   const inventory = useInventory()
   const { refresh, setError } = inventory
-  const [isAdmin, setIsAdmin] = useState(false)
+  const isAdmin = session.role === "ADMINISTRADOR"
   const [panel, setPanel] = useState<Panel>(null)
   const [zoneRequest, setZoneRequest] = useState<ZoneRequest | null>(null)
   const [deleteTarget, setDeleteTarget] = useState<InventoryItem | null>(null)
-
-  useEffect(() => {
-    getSession().then((session) => setIsAdmin(session?.role === "ADMINISTRADOR"))
-  }, [])
 
   const requestZone: RequestZone | undefined = isAdmin
     ? (onDone) => setZoneRequest({ onDone })
@@ -146,6 +143,7 @@ export function InventarioTabla() {
             zones={inventory.zones}
             onPatch={handlePatch}
             requestZone={requestZone}
+            canEdit={isAdmin}
             canDelete={isAdmin}
             onDelete={setDeleteTarget}
           />
