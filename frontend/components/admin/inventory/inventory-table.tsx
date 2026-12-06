@@ -20,6 +20,7 @@ type Props = {
   canDelete?: boolean
   onDelete?: (item: InventoryItem) => void
   onEditKit?: (item: InventoryItem) => void
+  canEdit?: boolean
 }
 
 const keyOf = (item: InventoryItem) => `${item.itemType}-${item.id}`
@@ -52,7 +53,7 @@ function EditKitButton({ item, onEdit }: { item: InventoryItem; onEdit?: (item: 
   )
 }
 
-export function InventoryTable({ items, zones, onPatch, requestZone, canDelete, onDelete, onEditKit }: Props) {
+export function InventoryTable({ items, zones, onPatch, requestZone, canDelete, onDelete, onEditKit, canEdit = false }: Props) {
   const showActions = Boolean(canDelete || onEditKit)
 
   return (
@@ -73,10 +74,10 @@ export function InventoryTable({ items, zones, onPatch, requestZone, canDelete, 
             {items.map((item) => (
               <tr key={keyOf(item)} className="border-b border-border last:border-b-0 hover:bg-muted/40">
                 <td className="px-4 py-3"><ItemIdentity item={item} /></td>
-                <td className="px-4 py-3"><ZoneCell item={item} zones={zones} onPatch={onPatch} requestZone={requestZone} /></td>
-                <td className="px-4 py-3"><PriceCell item={item} zones={zones} onPatch={onPatch} requestZone={requestZone} /></td>
-                <td className="px-4 py-3"><LocationStatusCell item={item} zones={zones} onPatch={onPatch} requestZone={requestZone} /></td>
-                <td className="px-4 py-3"><TechnicalStatusCell item={item} zones={zones} onPatch={onPatch} requestZone={requestZone} /></td>
+                <td className="px-4 py-3"><ZoneCell item={item} zones={zones} onPatch={onPatch} requestZone={requestZone} canEdit={canEdit} /></td>
+                <td className="px-4 py-3"><PriceCell item={item} zones={zones} onPatch={onPatch} requestZone={requestZone} canEdit={canEdit} /></td>
+                <td className="px-4 py-3"><LocationStatusCell item={item} zones={zones} onPatch={onPatch} requestZone={requestZone} canEdit={canEdit} /></td>
+                <td className="px-4 py-3"><TechnicalStatusCell item={item} zones={zones} onPatch={onPatch} requestZone={requestZone} canEdit={canEdit} /></td>
                 {showActions ? (
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
@@ -102,11 +103,11 @@ export function InventoryTable({ items, zones, onPatch, requestZone, canDelete, 
               </div>
             </div>
             <div className="mt-3 flex flex-col gap-3">
-              <ZoneCell item={item} zones={zones} onPatch={onPatch} requestZone={requestZone} />
-              <PriceCell item={item} zones={zones} onPatch={onPatch} requestZone={requestZone} />
+              <ZoneCell item={item} zones={zones} onPatch={onPatch} requestZone={requestZone} canEdit={canEdit} />
+              <PriceCell item={item} zones={zones} onPatch={onPatch} requestZone={requestZone} canEdit={canEdit} />
               <div className="flex flex-wrap gap-2">
-                <LocationStatusCell item={item} zones={zones} onPatch={onPatch} requestZone={requestZone} />
-                <TechnicalStatusCell item={item} zones={zones} onPatch={onPatch} requestZone={requestZone} />
+                <LocationStatusCell item={item} zones={zones} onPatch={onPatch} requestZone={requestZone} canEdit={canEdit} />
+                <TechnicalStatusCell item={item} zones={zones} onPatch={onPatch} requestZone={requestZone} canEdit={canEdit} />
               </div>
             </div>
           </li>
