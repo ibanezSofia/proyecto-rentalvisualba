@@ -42,9 +42,16 @@ public class SecurityConfig {
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-            .csrf(csrf -> csrf
-                .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
-                .ignoringRequestMatchers("/api/v1/auth/login"))
+            .csrf(csrf -> {
+            CookieCsrfTokenRepository repo = CookieCsrfTokenRepository.withHttpOnlyFalse();
+            repo.setCookieCustomizer(cookie -> cookie.sameSite("None").secure(true));
+            csrf.csrfTokenRepository(repo)
+                .ignoringRequestMatchers(
+                    "/api/v1/auth/login",
+                    "/api/v1/auth/logout",
+                    "/api/v1/customer/auth/**"
+                );
+        })
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/v1/auth/login", "/api/v1/auth/logout", "/api/v1/auth/me", "/api/v1/auth/csrf", "/error").permitAll()
                 .requestMatchers(
