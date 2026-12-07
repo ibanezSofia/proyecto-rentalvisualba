@@ -80,9 +80,9 @@ public class CustomerAuthController {
     private ResponseCookie sessionCookie(String token, Duration maxAge) {
         return ResponseCookie.from(SESSION_COOKIE_NAME, token)
             .httpOnly(true)
-            .secure(secureCookie)
+            .sameSite("None")
+            .secure(true)
             .path(SESSION_COOKIE_PATH)
-            .sameSite("Lax")
             .maxAge(maxAge)
             .build();
     }
@@ -90,9 +90,9 @@ public class CustomerAuthController {
     private ResponseCookie clearedSessionCookie() {
         return ResponseCookie.from(SESSION_COOKIE_NAME, "")
             .httpOnly(true)
-            .secure(secureCookie)
             .path(SESSION_COOKIE_PATH)
-            .sameSite("Lax")
+            .sameSite("None")
+            .secure(true)
             .maxAge(Duration.ZERO)
             .build();
     }
