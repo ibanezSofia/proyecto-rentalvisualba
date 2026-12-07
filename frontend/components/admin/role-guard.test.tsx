@@ -52,4 +52,18 @@ describe("RoleGuard", () => {
     expect(screen.queryByText("Contenido privado")).not.toBeInTheDocument()
     await waitFor(() => expect(mocks.replace).toHaveBeenCalledWith("/admin"))
   })
+
+  it("permite definir la sección de destino al denegar el panel al técnico", async () => {
+    mocks.role = "TECNICO"
+    render(
+      <RoleGuard allow={["ADMINISTRADOR", "RECEPCIONISTA"]} redirectTo="/admin/devoluciones">
+        <p>Panel de mostrador</p>
+      </RoleGuard>,
+    )
+
+    expect(screen.queryByText("Panel de mostrador")).not.toBeInTheDocument()
+    await waitFor(() =>
+      expect(mocks.replace).toHaveBeenCalledWith("/admin/devoluciones"),
+    )
+  })
 })

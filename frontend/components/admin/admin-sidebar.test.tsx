@@ -79,11 +79,11 @@ describe("AdminSidebar", () => {
     ).not.toBeInTheDocument()
   })
 
-  it("limita al técnico a panel y devoluciones", () => {
+  it("limita al técnico a devoluciones", () => {
     mocks.role = "TECNICO"
     render(<AdminSidebar />)
 
-    expect(screen.getByRole("link", { name: "Panel" })).toBeInTheDocument()
+    expect(screen.queryByRole("link", { name: "Panel" })).not.toBeInTheDocument()
     expect(
       screen.getByRole("link", { name: "Recepción de mercadería" }),
     ).toBeInTheDocument()
