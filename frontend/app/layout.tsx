@@ -1,7 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Inter, Space_Grotesk } from 'next/font/google'
-import { HistoryNavigation } from '@/components/history-navigation'
 import './globals.css'
 
 const inter = Inter({
@@ -41,7 +40,6 @@ export default function RootLayout({
     <html lang="es">
       <body className={`${inter.variable} ${display.variable} font-sans antialiased`}>
         {children}
-        <HistoryNavigation />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
