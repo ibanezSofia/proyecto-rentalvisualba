@@ -22,8 +22,8 @@ export const metadata: Metadata = {
     'Catálogo web y sistema de gestión de alquileres de equipamiento audiovisual: cámaras, ópticas, sonido, iluminación y generadores.',
   generator: 'v0.app',
   icons: {
-    icon: '/newIcon.png',
-    apple: '/newIcon.png',
+    icon: '/newIcon1.png',
+    apple: '/newIcon1.png',
   },
 }
 
